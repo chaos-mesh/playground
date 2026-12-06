@@ -15,7 +15,7 @@ minikube start -p minikube --keep-context --driver=docker \
   --container-runtime=containerd --kubernetes-version=v1.37.0 --cpus=2 --memory=3600
 ```
 
-The demo uses [Chaos Mesh v2.8.9](https://github.com/chaos-mesh/chaos-mesh/releases/tag/v2.8.9). The demo's daemon image uses the [toda v0.4.0 release binary](https://github.com/chaos-mesh/toda/releases/tag/v0.4.0) for IOChaos on both amd64 and arm64. The DNSChaos static preset stays out of the demo until a release supports it.
+The demo uses [Chaos Mesh v2.8.9](https://github.com/chaos-mesh/chaos-mesh/releases/tag/v2.8.9). The demo's daemon image uses the [toda v0.4.1 release binary](https://github.com/chaos-mesh/toda/releases/tag/v0.4.1) for IOChaos on both amd64 and arm64. The DNSChaos static preset stays out of the demo until a release supports it.
 
 Build and load the daemon image for the Minikube node.
 
@@ -24,8 +24,8 @@ Build and load the daemon image for the Minikube node.
   set -e -o pipefail
   node_arch=$(kubectl --context minikube get nodes -o jsonpath='{.items[0].status.nodeInfo.architecture}')
   docker build --platform "linux/$node_arch" -f deploy/chaos-daemon.Dockerfile \
-    -t playground/chaos-daemon:2.8.9-toda-0.4.0 .
-  minikube -p minikube image load playground/chaos-daemon:2.8.9-toda-0.4.0
+    -t playground/chaos-daemon:2.8.9-toda-0.4.1 .
+  minikube -p minikube image load playground/chaos-daemon:2.8.9-toda-0.4.1
 )
 ```
 

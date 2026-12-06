@@ -1,8 +1,8 @@
 FROM scratch AS toda-amd64
-ADD --checksum=sha256:fe98e8b537cce25175d4b2ec3c2c4029e864730f58271aa6fcda1072d892f942 https://github.com/chaos-mesh/toda/releases/download/v0.4.0/toda-linux-amd64.tar.gz /toda.tar.gz
+ADD --checksum=sha256:34685fb5c2764be25bb6a3087f3c41ce4a8b6155de15f70837c4199daf80f64f https://github.com/chaos-mesh/toda/releases/download/v0.4.1/toda-linux-amd64.tar.gz /toda.tar.gz
 
 FROM scratch AS toda-arm64
-ADD --checksum=sha256:f4058d26f5e34a84c24e821bed17d77768b784e490dd8b2b9c7507ffec4b1806 https://github.com/chaos-mesh/toda/releases/download/v0.4.0/toda-linux-arm64.tar.gz /toda.tar.gz
+ADD --checksum=sha256:5c31f16af050038bf8205920fc313651605cc7de8855f7d91d31a747eb3f0fd9 https://github.com/chaos-mesh/toda/releases/download/v0.4.1/toda-linux-arm64.tar.gz /toda.tar.gz
 
 FROM toda-${TARGETARCH} AS toda
 
