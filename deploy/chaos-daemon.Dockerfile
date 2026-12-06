@@ -1,22 +1,11 @@
-FROM scratch AS tproxy-amd64
-ADD --checksum=sha256:aae7088075c181c7a968887e9d1dd351dd3a9d03ba76c38fe9f423b85713a152 https://github.com/chaos-mesh/chaos-tproxy/releases/download/v0.6.0/tproxy-x86_64.tar.gz /chaos-tproxy.tar.gz
+FROM scratch AS toda-amd64
+ADD --checksum=sha256:fe98e8b537cce25175d4b2ec3c2c4029e864730f58271aa6fcda1072d892f942 https://github.com/chaos-mesh/toda/releases/download/v0.4.0/toda-linux-amd64.tar.gz /toda.tar.gz
 
-FROM scratch AS tproxy-arm64
-ADD --checksum=sha256:c91e44c3e6b0f2b9a2204b31403f0f1bb9a33d5bb0446a8fdf8b44aeba534e70 https://github.com/chaos-mesh/chaos-tproxy/releases/download/v0.6.0/tproxy-aarch64.tar.gz /chaos-tproxy.tar.gz
+FROM scratch AS toda-arm64
+ADD --checksum=sha256:f4058d26f5e34a84c24e821bed17d77768b784e490dd8b2b9c7507ffec4b1806 https://github.com/chaos-mesh/toda/releases/download/v0.4.0/toda-linux-arm64.tar.gz /toda.tar.gz
 
-FROM tproxy-${TARGETARCH} AS tproxy
+FROM toda-${TARGETARCH} AS toda
 
-FROM rust:1.99.1-bookworm AS build
-ARG TARGETARCH
-WORKDIR /toda-build
-COPY . .
-ENV RUSTFLAGS="-C relro-level=full"
-RUN --mount=type=cache,id=toda-target-1.99.1-bookworm-${TARGETARCH},target=/toda-build/target,sharing=locked \
-    --mount=type=cache,target=/usr/local/cargo/registry \
-    --mount=type=cache,target=/usr/local/cargo/git \
-    cargo build --locked --release && cp target/release/toda /toda
-COPY --from=tproxy /chaos-tproxy.tar.gz /tmp/chaos-tproxy.tar.gz
-RUN tar -xzf /tmp/chaos-tproxy.tar.gz -C /tmp ./tproxy
-
-FROM ghcr.io/chaos-mesh/chaos-daemon:v2.8.8
-COPY --from=build /toda /tmp/tproxy /usr/local/bin/
+FROM ghcr.io/chaos-mesh/chaos-daemon:v2.8.9
+RUN --mount=type=bind,from=toda,source=/toda.tar.gz,target=/tmp/toda.tar.gz \
+    tar -xzf /tmp/toda.tar.gz -C /usr/local/bin toda

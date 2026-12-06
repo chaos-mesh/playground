@@ -15,28 +15,21 @@ minikube start -p minikube --keep-context --driver=docker \
   --container-runtime=containerd --kubernetes-version=v1.37.0 --cpus=2 --memory=3600
 ```
 
-The demo uses [Chaos Mesh v2.8.8](https://github.com/chaos-mesh/chaos-mesh/releases/tag/v2.8.8). The demo's daemon image includes a native [toda binary](https://github.com/chaos-mesh/toda/commit/75e58ca74e259fff7a14a48d29f17daa563fdd74) for IOChaos and [chaos-tproxy v0.6.0](https://github.com/chaos-mesh/chaos-tproxy/releases/tag/v0.6.0) for HTTPChaos recovery. The DNSChaos static preset stays out of the demo until a release supports it.
+The demo uses [Chaos Mesh v2.8.9](https://github.com/chaos-mesh/chaos-mesh/releases/tag/v2.8.9). The demo's daemon image uses the [toda v0.4.0 release binary](https://github.com/chaos-mesh/toda/releases/tag/v0.4.0) for IOChaos on both amd64 and arm64. The DNSChaos static preset stays out of the demo until a release supports it.
 
-Fetch the pinned `toda` commit, then build and load the daemon image for the Minikube node.
+Build and load the daemon image for the Minikube node.
 
 ```sh
 (
   set -e -o pipefail
-  work_dir=$(mktemp -d)
-  trap 'rm -r "$work_dir"' EXIT
-  git init --quiet "$work_dir/toda"
-  git -C "$work_dir/toda" fetch --depth=1 https://github.com/chaos-mesh/toda.git \
-    75e58ca74e259fff7a14a48d29f17daa563fdd74
-  mkdir "$work_dir/build"
-  git -C "$work_dir/toda" archive FETCH_HEAD | tar -x -C "$work_dir/build"
   node_arch=$(kubectl --context minikube get nodes -o jsonpath='{.items[0].status.nodeInfo.architecture}')
   docker build --platform "linux/$node_arch" -f deploy/chaos-daemon.Dockerfile \
-    -t playground/chaos-daemon:2.8.8-toda-tproxy "$work_dir/build"
-  minikube -p minikube image load playground/chaos-daemon:2.8.8-toda-tproxy
+    -t playground/chaos-daemon:2.8.9-toda-0.4.0 .
+  minikube -p minikube image load playground/chaos-daemon:2.8.9-toda-0.4.0
 )
 ```
 
-Fetch the chart from the Chaos Mesh `v2.8.8` tag and install it.
+Fetch the chart from the Chaos Mesh `v2.8.9` tag and install it.
 
 ```sh
 (
@@ -45,7 +38,7 @@ Fetch the chart from the Chaos Mesh `v2.8.8` tag and install it.
   trap 'rm -r "$work_dir"' EXIT
   git init --quiet "$work_dir/chaos-mesh"
   git -C "$work_dir/chaos-mesh" fetch --depth=1 https://github.com/chaos-mesh/chaos-mesh.git \
-    refs/tags/v2.8.8
+    refs/tags/v2.8.9
   git -C "$work_dir/chaos-mesh" archive FETCH_HEAD helm/chaos-mesh | tar -x -C "$work_dir"
   helm install playground-chaos "$work_dir/helm/chaos-mesh" \
     --kube-context minikube --namespace playground-chaos --create-namespace \
