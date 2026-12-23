@@ -1681,7 +1681,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "text",
-            "version": "13.0.3",
+            "version": "13.4.1",
             "spec": {
               "fieldConfig": {
                 "defaults": {},

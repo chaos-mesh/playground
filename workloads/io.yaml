@@ -17,7 +17,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: io
-          image: python:3.12.12-slim
+          image: python:3.12.16-slim
           command: ["python", "-u", "/app/io_probe.py"]
           ports:
             - containerPort: 8080

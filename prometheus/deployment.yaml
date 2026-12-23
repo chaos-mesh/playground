@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: prometheus
-          image: quay.io/prometheus/prometheus:v3.5.0
+          image: quay.io/prometheus/prometheus:v3.13.7
           ports:
             - containerPort: 9090
           readinessProbe:

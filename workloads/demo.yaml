@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: podinfo
-          image: ghcr.io/stefanprodan/podinfo:6.17.0
+          image: ghcr.io/stefanprodan/podinfo:7.1.0
           ports:
             - containerPort: 9898
           readinessProbe:
@@ -48,7 +48,7 @@ spec:
     spec:
       containers:
         - name: blackbox
-          image: quay.io/prometheus/blackbox-exporter:v0.27.0
+          image: quay.io/prometheus/blackbox-exporter:v0.30.0
           ports:
             - containerPort: 9115
           readinessProbe:

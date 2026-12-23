@@ -15,7 +15,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: probe
-          image: python:3.12.12-slim
+          image: python:3.12.16-slim
           command: ["python", "-u", "/app/dns_probe.py"]
           ports:
             - containerPort: 8080

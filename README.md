@@ -6,30 +6,21 @@ Chaos Mesh Playground is a local demo for exploring how Kubernetes workloads res
 
 ## Run the demo
 
-Run the commands from the Playground repository root in Bash or Zsh. Install Git, Docker, Minikube, kubectl, and Helm. The daemon build requires BuildKit with Dockerfile frontend 1.6 or later for `ADD --checksum`.
+Run the commands from the Playground repository root in Bash or Zsh. Install Git, Docker, Minikube, kubectl, and Helm.
 
-These steps use a dedicated Minikube cluster with containerd, Linux netem and FUSE, and cgroup v2. If you use a different profile, substitute its name for `minikube` in the commands below.
+Use a dedicated Minikube cluster with containerd and cgroup v2. The node kernel needs netem for NetworkChaos, FUSE for IOChaos, and the `ebtables-legacy` `broute` table for HTTPChaos. With the Docker driver, these features depend on the Docker host's Linux kernel.
+
+If you use a different profile, substitute its name for `minikube` in the commands below.
 
 ```sh
 minikube start -p minikube --keep-context --driver=docker \
-  --container-runtime=containerd --kubernetes-version=v1.37.0 --cpus=2 --memory=3600
+  --container-runtime=containerd --kubernetes-version=v1.37.4 --cpus=2 --memory=3600
+kubectl --context minikube -n kube-system rollout status deployment/coredns --timeout=180s
 ```
 
-The demo uses [Chaos Mesh v2.8.9](https://github.com/chaos-mesh/chaos-mesh/releases/tag/v2.8.9). The demo's daemon image uses the [toda v0.4.1 release binary](https://github.com/chaos-mesh/toda/releases/tag/v0.4.1) for IOChaos on both amd64 and arm64. The DNSChaos static preset stays out of the demo until a release supports it.
+The demo uses [Chaos Mesh v2.8.10](https://github.com/chaos-mesh/chaos-mesh/releases/tag/v2.8.10). The official daemon image includes toda for IOChaos on both amd64 and arm64. The DNSChaos static preset stays out of the demo until a release supports it.
 
-Build and load the daemon image for the Minikube node.
-
-```sh
-(
-  set -e -o pipefail
-  node_arch=$(kubectl --context minikube get nodes -o jsonpath='{.items[0].status.nodeInfo.architecture}')
-  docker build --platform "linux/$node_arch" -f deploy/chaos-daemon.Dockerfile \
-    -t playground/chaos-daemon:2.8.9-toda-0.4.1 .
-  minikube -p minikube image load playground/chaos-daemon:2.8.9-toda-0.4.1
-)
-```
-
-Fetch the chart from the Chaos Mesh `v2.8.9` tag and install it.
+Fetch the chart from the Chaos Mesh `v2.8.10` tag and install it.
 
 ```sh
 (
@@ -38,7 +29,7 @@ Fetch the chart from the Chaos Mesh `v2.8.9` tag and install it.
   trap 'rm -r "$work_dir"' EXIT
   git init --quiet "$work_dir/chaos-mesh"
   git -C "$work_dir/chaos-mesh" fetch --depth=1 https://github.com/chaos-mesh/chaos-mesh.git \
-    refs/tags/v2.8.9
+    refs/tags/v2.8.10
   git -C "$work_dir/chaos-mesh" archive FETCH_HEAD helm/chaos-mesh | tar -x -C "$work_dir"
   helm install playground-chaos "$work_dir/helm/chaos-mesh" \
     --kube-context minikube --namespace playground-chaos --create-namespace \

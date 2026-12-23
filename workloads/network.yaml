@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: source
-          image: python:3.12.12-slim
+          image: python:3.12.16-slim
           command: ["python", "-u", "/app/network_probe.py", "send"]
           volumeMounts:
             - name: source
@@ -41,7 +41,7 @@ spec:
     spec:
       containers:
         - name: probe
-          image: python:3.12.12-slim
+          image: python:3.12.16-slim
           command: ["python", "-u", "/app/network_probe.py", "receive"]
           ports:
             - name: udp

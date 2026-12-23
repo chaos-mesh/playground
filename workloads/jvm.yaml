@@ -15,7 +15,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: probe
-          image: eclipse-temurin:17.0.21_9-jdk-jammy
+          image: eclipse-temurin:17.0.21.1_2-jdk-jammy
           command: ["sh", "-ec", "javac -d /tmp /app/JvmProbe.java && exec java -cp /tmp playground.JvmProbe"]
           ports:
             - containerPort: 8080

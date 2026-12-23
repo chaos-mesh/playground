@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: grafana
-          image: grafana/grafana:13.0.3
+          image: grafana/grafana:13.4.1
           env:
             - name: GF_SERVER_ROOT_URL
               value: http://127.0.0.1:3300/
@@ -46,7 +46,7 @@ spec:
               subPath: datasources
               readOnly: true
         - name: gateway
-          image: nginx:1.28.0-alpine
+          image: nginx:1.30.9-alpine
           ports:
             - containerPort: 8080
           readinessProbe:
