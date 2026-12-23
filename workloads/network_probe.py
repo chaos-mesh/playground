@@ -1,3 +1,4 @@
+import errno
 import socket
 import struct
 import sys
@@ -33,7 +34,12 @@ def send_packets():
             while next_send < deadline:
                 time.sleep(max(0, next_send - time.monotonic()))
                 payload = HEADER.pack(sequence, time.time_ns()) + PADDING
-                stream.sendto(payload + CHECKSUM.pack(zlib.crc32(payload)), destination)
+                try:
+                    stream.sendto(payload + CHECKSUM.pack(zlib.crc32(payload)), destination)
+                except PermissionError as error:
+                    # A NetworkChaos partition can reject outgoing packets with EPERM.
+                    if error.errno != errno.EPERM:
+                        raise
                 sequence += 1
                 next_send = max(next_send + PACKET_INTERVAL, time.monotonic())
 
