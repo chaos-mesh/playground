@@ -23,3 +23,9 @@ Chaos Mesh Playground is a Kubernetes demo that runs preset experiments from Gra
 ## Build Caches and Cleanup
 
 Reuse existing tool and BuildKit caches across tasks and worktrees. Isolate source checkouts, test outputs, and runtime state as needed. Clean up temporary resources created for the task and preserve shared caches. Avoid global Docker pruning.
+
+## Commits, pull requests, and changelog
+
+- Summarize the main change in a short commit subject. Omit the body unless the reason needs explanation.
+- In PR descriptions, briefly explain the problem and what changed. Include only essential technical details and any required validation summary. Leave debugging history, local test details, commands, and logs out of the PR.
+- Keep changelog entries short. Focus on user-visible changes and essential compatibility or upgrade notes. For changes merged via PRs, end each entry with Markdown links to all relevant PRs.
